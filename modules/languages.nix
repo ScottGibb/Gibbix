@@ -10,6 +10,7 @@
     # Python tools
     uv
     ruff
+    pyright
 
     # Go tools
     go
