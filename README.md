@@ -17,13 +17,16 @@ Gibbix is a flake-based Home Manager configuration that provides:
 
 ## 🖥️ Supported Systems
 
-| Host           | System | Architecture              | Profile  |
-|----------------|--------|---------------------------|----------|
-| `work-mac`     | macOS  | Apple Silicon (aarch64)   | Work     |
-| `work-linux`   | Linux  | x86_64 or ARM64 (aarch64) | Work     |
-| `personal-mac` | macOS  | Apple Silicon (aarch64)   | Personal |
-| `nas`          | Linux  | x86_64                    | Personal |
-| `pi`           | Linux  | ARM64 (aarch64)           | Personal |
+| Configuration                 | Nix system       | Profile  |
+|-------------------------------|------------------|----------|
+| `scogib01@work-mac`           | `aarch64-darwin` | Work     |
+| `scogib01@work-linux-x86_64`  | `x86_64-linux`   | Work     |
+| `scogib01@work-linux-aarch64` | `aarch64-linux`  | Work     |
+| `scottgibb@personal-mac`      | `aarch64-darwin` | Personal |
+| `pi@nas`                      | `x86_64-linux`   | Personal |
+| `pi@pi`                       | `aarch64-linux`  | Personal |
+
+On Linux, run `uname -m` to check the architecture. The NAS and Raspberry Pi configurations both use the `pi` account, but target different architectures.
 
 ## 📦 Prerequisites
 
@@ -71,31 +74,37 @@ Select the appropriate configuration for your system:
 #### Work Mac (Apple Silicon)
 
 ```bash
-home-manager  switch --flake ~/.config/home-manager#scogib01@work-mac
+home-manager switch --flake ~/.config/home-manager#scogib01@work-mac
 ```
 
-#### Work Linux
+#### Work Linux (x86_64)
 
 ```bash
-home-manager  switch --flake ~/.config/home-manager#scogib01@work-linux
+home-manager switch --flake ~/.config/home-manager#scogib01@work-linux-x86_64
+```
+
+#### Work Linux (ARM64 / aarch64)
+
+```bash
+home-manager switch --flake ~/.config/home-manager#scogib01@work-linux-aarch64
 ```
 
 #### Personal Mac (Apple Silicon)
 
 ```bash
-home-manager  switch --flake ~/.config/home-manager#scottgibb@personal-mac
+home-manager switch --flake ~/.config/home-manager#scottgibb@personal-mac
 ```
 
 #### NAS (x86_64 Linux)
 
 ```bash
-home-manager  switch --flake ~/.config/home-manager#pi@nas
+home-manager switch --flake ~/.config/home-manager#pi@nas
 ```
 
 #### Raspberry Pi (ARM64 Linux)
 
 ```bash
-home-manager  switch --flake ~/.config/home-manager#pi@pi
+home-manager switch --flake ~/.config/home-manager#pi@pi
 ```
 
 ### 3. Apply Changes (After First Installation)
